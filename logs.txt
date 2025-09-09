@@ -1,0 +1,137 @@
+[ec2-user@ip-172-31-26-146 ~]$ whoami
+d -5
+w
+last | head -5
+printenv | head -10
+cat /proc/cpuinfo | head -5
+cat /proc/meminfo | head -5
+ip addr
+ip route
+ss -tuln
+pwd
+ls -l
+cat /etc/os-release
+curl -s http://169.254.169.254/latest/meta-data/instance-id
+ec2-user
+[ec2-user@ip-172-31-26-146 ~]$ date
+Tue Sep  9 01:53:28 UTC 2025
+[ec2-user@ip-172-31-26-146 ~]$ uptime
+ 01:53:28 up 39 min,  1 user,  load average: 0.05, 0.01, 0.00
+[ec2-user@ip-172-31-26-146 ~]$ uname -a
+Linux ip-172-31-26-146.ec2.internal 6.1.147-172.266.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Thu Aug  7 19:30:40 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+[ec2-user@ip-172-31-26-146 ~]$ hostname
+ip-172-31-26-146.ec2.internal
+[ec2-user@ip-172-31-26-146 ~]$ df -h
+Filesystem        Size  Used Avail Use% Mounted on
+devtmpfs          4.0M     0  4.0M   0% /dev
+tmpfs             453M     0  453M   0% /dev/shm
+tmpfs             181M  436K  181M   1% /run
+/dev/nvme0n1p1    8.0G  1.7G  6.3G  21% /
+tmpfs             453M     0  453M   0% /tmp
+/dev/nvme0n1p128   10M  1.3M  8.7M  13% /boot/efi
+tmpfs              91M     0   91M   0% /run/user/1000
+[ec2-user@ip-172-31-26-146 ~]$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:             904         193         316           0         395         574
+Swap:              0           0           0
+[ec2-user@ip-172-31-26-146 ~]$ ps aux | head -5
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  1.8 172480 17304 ?        Ss   01:13   0:00 /usr/lib/systemd/systemd --switched-root --system --deserialize=32
+root           2  0.0  0.0      0     0 ?        S    01:13   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        I<   01:13   0:00 [rcu_gp]
+root           4  0.0  0.0      0     0 ?        I<   01:13   0:00 [rcu_par_gp]
+[ec2-user@ip-172-31-26-146 ~]$ w
+ 01:53:28 up 39 min,  1 user,  load average: 0.05, 0.01, 0.00
+USER     TTY        LOGIN@   IDLE   JCPU   PCPU WHAT
+ec2-user pts/0     01:35    0.00s  0.04s  0.00s w
+[ec2-user@ip-172-31-26-146 ~]$ last | head -5
+ec2-user pts/0        74.80.19.25      Tue Sep  9 01:35   still logged in
+ec2-user pts/0        18.206.107.28    Tue Sep  9 01:29 - 01:34  (00:05)
+ec2-user pts/0        74.80.19.25      Tue Sep  9 01:19 - 01:26  (00:07)
+reboot   system boot  6.1.147-172.266. Tue Sep  9 01:13   still running
+reboot   system boot  6.1.147-172.266. Tue Sep  9 00:02 - 01:08  (01:06)
+[ec2-user@ip-172-31-26-146 ~]$ printenv | head -10
+SHELL=/bin/bash
+HISTCONTROL=ignoredups
+SYSTEMD_COLORS=false
+HISTSIZE=1000
+HOSTNAME=ip-172-31-26-146.ec2.internal
+PWD=/home/ec2-user
+LOGNAME=ec2-user
+XDG_SESSION_TYPE=tty
+MOTD_SHOWN=pam
+HOME=/home/ec2-user
+[ec2-user@ip-172-31-26-146 ~]$ cat /proc/cpuinfo | head -5
+processor       : 0
+vendor_id       : GenuineIntel
+cpu family      : 6
+model           : 85
+model name      : Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz
+[ec2-user@ip-172-31-26-146 ~]$ cat /proc/meminfo | head -5
+MemTotal:         926556 kB
+MemFree:          323356 kB
+MemAvailable:     588872 kB
+Buffers:            2168 kB
+Cached:           365560 kB
+[ec2-user@ip-172-31-26-146 ~]$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: ens5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9001 qdisc mq state UP group default qlen 1000
+    link/ether 0a:ff:c8:58:12:97 brd ff:ff:ff:ff:ff:ff
+    altname enp0s5
+    altname eni-04e658946e6e6ee42
+    altname device-number-0.0
+    inet 172.31.26.146/20 metric 512 brd 172.31.31.255 scope global dynamic ens5
+       valid_lft 3036sec preferred_lft 3036sec
+    inet6 fe80::8ff:c8ff:fe58:1297/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+[ec2-user@ip-172-31-26-146 ~]$ ip route
+default via 172.31.16.1 dev ens5 proto dhcp src 172.31.26.146 metric 512
+172.31.0.2 via 172.31.16.1 dev ens5 proto dhcp src 172.31.26.146 metric 512
+172.31.16.0/20 dev ens5 proto kernel scope link src 172.31.26.146 metric 512
+172.31.16.1 dev ens5 proto dhcp scope link src 172.31.26.146 metric 512
+[ec2-user@ip-172-31-26-146 ~]$ ss -tuln
+Netid          State           Recv-Q          Send-Q                                      Local Address:Port                     Peer Address:Port
+udp            UNCONN          0               0                                               127.0.0.1:323                           0.0.0.0:*
+udp            UNCONN          0               0                                      172.31.26.146%ens5:68                            0.0.0.0:*
+udp            UNCONN          0               0                                                   [::1]:323                              [::]:*
+udp            UNCONN          0               0                         [fe80::8ff:c8ff:fe58:1297]%ens5:546                              [::]:*
+tcp            LISTEN          0               128                                               0.0.0.0:22                            0.0.0.0:*
+tcp            LISTEN          0               128                                                  [::]:22                               [::]:*
+[ec2-user@ip-172-31-26-146 ~]$ pwd
+/home/ec2-user
+[ec2-user@ip-172-31-26-146 ~]$ ls -l
+total 16
+-rw-r--r--. 1 ec2-user ec2-user    6 Sep  9 01:46 C:UsersdeltaOneDriveDesktopfile.txt
+-rw-r--r--. 1 ec2-user ec2-user    0 Sep  9 01:49 copy.txt
+drwxr-xr-x. 2 ec2-user ec2-user    6 Sep  9 01:36 dir
+-rw-r--r--. 1 ec2-user ec2-user  113 Sep  9 01:49 dir.tar.gz
+-rw-r--r--. 1 ec2-user ec2-user 1256 Jan 13  2025 index.html
+-rw-r--r--. 1 ec2-user ec2-user 1256 Jan 13  2025 index.html.1
+-rw-r--r--. 1 ec2-user ec2-user    0 Sep  9 01:49 logs.txt
+-rw-r--r--. 1 ec2-user ec2-user    0 Sep  9 01:49 newfile.txt
+drwxr-xr-x. 4 ec2-user ec2-user  136 Sep  9 01:32 practice
+-rwxr-xr-x. 1 ec2-user ec2-user    0 Sep  9 01:49 script.sh
+drwxr-xr-x. 2 ec2-user ec2-user    6 Sep  9 01:36 testdir
+[ec2-user@ip-172-31-26-146 ~]$ cat /etc/os-release
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+PLATFORM_ID="platform:al2023"
+PRETTY_NAME="Amazon Linux 2023.8.20250818"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2023"
+HOME_URL="https://aws.amazon.com/linux/amazon-linux-2023/"
+DOCUMENTATION_URL="https://docs.aws.amazon.com/linux/"
+SUPPORT_URL="https://aws.amazon.com/premiumsupport/"
+BUG_REPORT_URL="https://github.com/amazonlinux/amazon-linux-2023"
+VENDOR_NAME="AWS"
+VENDOR_URL="https://aws.amazon.com/"
+SUPPORT_END="2029-06-30"
+[ec2-user@ip-172-31-26-146 ~]$ curl -s http://169.254.169.254/latest/meta-data/instance-id
